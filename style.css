@@ -1,0 +1,299 @@
+:root {
+  /* === MÀU CƠ BẢN === */
+  --primary-color: #ffeef2;
+  --secondary-color: #f7f7f7;
+  --letter-color: #fffaf0;
+  --envelope-flap-color: #fce4ec;
+  --envelope-body-color-start: #ffb8c7;
+  --envelope-body-color-end: #ff99aa;
+
+  /* === MÀU CHO HIỆU ỨNG GRADIENT NỀN === */
+  --gradient-color-1: #fd4c75;
+  --gradient-color-2: #fce4ec;
+  --gradient-color-3: #fb8fa6;
+  --gradient-color-4: #f7f7f7;
+}
+
+/* === KEYFRAMES CHO NỀN CHUYỂN ĐỘNG === */
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* === KEYFRAMES CHO HẠT LI TI === */
+@keyframes floatParticles {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(0.8);
+    opacity: 0;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  position: relative;
+
+  /* === NỀN CHUYỂN ĐỘNG === */
+  background: linear-gradient(
+    -45deg,
+    var(--gradient-color-1),
+    var(--gradient-color-2),
+    var(--gradient-color-3),
+    var(--gradient-color-4)
+  );
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+}
+
+/* === HẠT LI TI (particle effect) === */
+#particles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 6px;
+  height: 6px;
+  background-color: rgba(255, 182, 193, 0.7);
+  border-radius: 50%;
+  animation: floatParticles 8s linear infinite;
+}
+
+/* Tạo nhiều kích cỡ và độ trễ ngẫu nhiên */
+.particle:nth-child(3n) {
+  width: 4px;
+  height: 4px;
+  animation-duration: 10s;
+  background-color: rgba(255, 192, 203, 0.6);
+}
+.particle:nth-child(4n) {
+  width: 8px;
+  height: 8px;
+  animation-duration: 12s;
+  background-color: rgba(255, 105, 180, 0.6);
+}
+.particle:nth-child(5n) {
+  animation-delay: 2s;
+}
+
+/* === KHU VỰC CHỨA CHÍNH (Kích thước cho Desktop) === */
+#main-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 450px; /* Kích thước cố định cho desktop */
+  height: 280px; /* Kích thước cố định cho desktop */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+/* === GỢI Ý CLICK === */
+.hint-text {
+  position: absolute;
+  top: 50px;
+  font-size: 1.2em;
+  color: #e91e63;
+  animation: pulse 1.5s infinite;
+  transition: opacity 0.5s ease-out;
+  z-index: 10;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* === PHONG BÌ (Kích thước cho Desktop) === */
+#envelope {
+  position: absolute;
+  width: 450px; /* Kích thước cố định cho desktop */
+  height: 280px; /* Kích thước cố định cho desktop */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  z-index: 5;
+  transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+  border-radius: 8px;
+  background-color: transparent;
+}
+
+.envelope-open {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* Nắp phong bì */
+.top-flap {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-color: var(--envelope-flap-color);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 3;
+  transform-origin: top;
+  transition: transform 0.8s ease;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Lá thư */
+.letter-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 110%; /* Rộng hơn phong bì 1 chút */
+  height: 380px;
+  background-color: var(--letter-color);
+  padding: 30px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+  transform: translate(-50%, 0%);
+  opacity: 0;
+  transition: transform 1.8s ease-out, opacity 1.5s ease-in;
+  text-align: justify;
+  color: #444;
+  line-height: 1.6;
+  overflow: hidden;
+  font-size: 16px;
+}
+
+.letter-open {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.letter-content h2 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.corner-image {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #ff99aa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hidden-text {
+  opacity: 0;
+  transition: opacity 1s ease-in;
+  margin-bottom: 15px;
+}
+
+.signature {
+  margin-top: 25px;
+  font-style: italic;
+  color: #e91e63;
+  font-weight: bold;
+  text-align: right;
+}
+
+.decoration {
+  display: none !important;
+}
+
+/* ================================================= */
+/* === PHẦN TỐI ƯU HÓA CHO ĐIỆN THOẠI (Responsive) === */
+/* ================================================= */
+
+/* ================================================= */
+/* === PHẦN TỐI ƯU HÓA CHO ĐIỆN THOẠI (Responsive) === */
+/* ================================================= */
+
+@media (max-width: 600px) {
+  /* 1. Giới hạn kích thước container chính để vừa với màn hình */
+  #main-container {
+    width: 90vw;
+    height: 50vh;
+  }
+
+  /* 2. Điều chỉnh kích thước phong bì theo container chính */
+  #envelope {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 3. Điều chỉnh lá thư */
+  .letter-content {
+    width: 90%;
+    font-size: 14px;
+    padding: 20px;
+    height: 450px;
+  }
+
+  .letter-open {
+    /* Chỉnh lại vị trí lá thư sau khi mở để phù hợp với kích thước mới */
+    transform: translate(-50%, -50%);
+  }
+
+  /* 4. Điều chỉnh vị trí gợi ý click */
+  .hint-text {
+    top: 10vh;
+    font-size: 1em;
+  }
+
+  /* 5. Giảm kích thước ảnh góc */
+  .corner-image {
+    width: 50px;
+    height: 50px;
+    top: 10px;
+    right: 10px;
+  }
+
+  /* FIX LỖI ẢNH ĐÈ CHỮ: Điều chỉnh tiêu đề */
+  .letter-content h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-right: 70px;
+    text-align: left;
+  }
+
+  /* FIX: Áp dụng padding cho đoạn văn bản đầu tiên để tránh bị lấn */
+  .letter-content p:first-of-type {
+    padding-right: 20px;
+  }
+}
